@@ -20,12 +20,16 @@ database_url = URL.create(
     database=os.getenv("DB_NAME"),
     query={
         "driver": "ODBC Driver 18 for SQL Server",
+        "Encrypt": "yes",
         "TrustServerCertificate": "yes"
     }
 )
 
 app.config["SQLALCHEMY_DATABASE_URI"] = database_url
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
+    "pool_pre_ping": True
+}
 
 db = SQLAlchemy()
 ma = Marshmallow()
