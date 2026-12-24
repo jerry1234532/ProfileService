@@ -1,4 +1,3 @@
-
 from flask import jsonify
 from sqlalchemy import text
 
@@ -25,14 +24,17 @@ def health():
 @app.route("/api/health/database")
 def database_health():
     try:
-        db.session.execute(text("SELECT 1"))
+        result = db.session.execute(text("SELECT @@VERSION"))
+        version = result.scalar()
 
         return jsonify({
             "status": "success",
-            "database": "Connected to SQL Server"
+            "database": "Connected to SQL Server",
+            "version": version
         }), 200
 
     except Exception:
+        app.logger.exception("Database connection failed")
         db.session.rollback()
 
         return jsonify({
