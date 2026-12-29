@@ -33,3 +33,8 @@ class ProfileSchema(Schema):
     Birthday = fields.Date(allow_none=True)
     Units = fields.String()
     ActivityTimePreference = fields.String()
+
+
+class ActivitySchema(Schema):
+    ActivityID = fields.Integer(dump_only=True)
+    ActivityName = fields.String()
