@@ -15,26 +15,21 @@ blp = Blueprint(
 )
 
 
-@blp.route("/")
-class ProfileList(MethodView):
+@blp.arguments(ProfileCreateSchema)
+@blp.response(201, ProfileSchema)
+def post(self, profile_data):
+    """Create a member profile."""
+    profile = MemberProfile(**profile_data)
 
-    @blp.response(200, ProfileSchema(many=True))
-    def get(self):
-        """Retrieve all member profiles."""
-        return MemberProfile.query.order_by(
-            MemberProfile.MemberID
-        ).all()
+    db.session.add(profile)
 
-    @blp.arguments(ProfileCreateSchema)
-    @blp.response(201, ProfileSchema)
-    def post(self, profile_data):
-        """Create a member profile."""
-        profile = MemberProfile(**profile_data)
-
-        db.session.add(profile)
+    try:
         db.session.commit()
+    except IntegrityError:
+        db.session.rollback()
+        abort(409, message="Username already exists")
 
-        return profile
+    return profile
 
 
 
