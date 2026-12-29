@@ -7,6 +7,7 @@ from config import app, db
 from profiles import blp as profiles_blueprint
 from activities import blp as activities_blueprint
 from preferences import blp as preferences_blueprint
+from auth import blp as auth_blueprint
 
 # API configuration
 app.config["API_TITLE"] = "ProfileService API"
@@ -24,6 +25,7 @@ api = Api(app)
 api.register_blueprint(profiles_blueprint)
 api.register_blueprint(activities_blueprint)
 api.register_blueprint(preferences_blueprint)
+api.register_blueprint(auth_blueprint)
 
 # Home route
 @app.route("/")

@@ -21,7 +21,9 @@ class ProfileList(MethodView):
     @blp.response(200, ProfileSchema(many=True))
     def get(self):
         """Retrieve all member profiles."""
-        return MemberProfile.query.order_by(MemberProfile.MemberID).all()
+        return MemberProfile.query.order_by(
+            MemberProfile.MemberID
+        ).all()
 
     @blp.arguments(ProfileCreateSchema)
     @blp.response(201, ProfileSchema)
@@ -34,7 +36,10 @@ class ProfileList(MethodView):
             db.session.commit()
         except IntegrityError:
             db.session.rollback()
-            abort(409, message="Username already exists")
+            abort(
+                409,
+                message="Username or email address already exists"
+            )
 
         return profile
 
@@ -68,7 +73,10 @@ class ProfileDetail(MethodView):
             db.session.commit()
         except IntegrityError:
             db.session.rollback()
-            abort(409, message="Username already exists")
+            abort(
+                409,
+                message="Username or email address already exists"
+            )
 
         return profile
 
@@ -83,3 +91,4 @@ class ProfileDetail(MethodView):
         db.session.delete(profile)
         db.session.commit()
         return None
+
