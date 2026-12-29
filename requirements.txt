@@ -1,0 +1,9 @@
+Flask
+Flask-SQLAlchemy
+Flask-Marshmallow
+flask-smorest
+marshmallow
+python-dotenv
+pyodbc
+gunicorn
+pytest
