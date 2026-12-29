@@ -15,6 +15,7 @@ class MemberProfile(db.Model):
     Height = db.Column(db.Numeric(5, 2), nullable=True)
     Weight = db.Column(db.Numeric(5, 2), nullable=True)
     Birthday = db.Column(db.Date, nullable=True)
+    Email = db.Column(db.String(254), nullable=True)
     Units = db.Column(db.String(10), nullable=False)
     ActivityTimePreference = db.Column(db.String(10), nullable=False)
 
@@ -65,3 +66,4 @@ class MemberPreference(db.Model):
         "ActivityType",
         back_populates="preferences"
     )
+

@@ -1,3 +1,4 @@
+
 IF NOT EXISTS (
     SELECT 1
     FROM sys.schemas
@@ -18,6 +19,7 @@ CREATE TABLE CW2.MEMBER_PROFILE (
     Height DECIMAL(5,2) NULL,
     Weight DECIMAL(5,2) NULL,
     Birthday DATE NULL,
+    Email VARCHAR(254) NULL,
 
     Units VARCHAR(10) NOT NULL
         CONSTRAINT CK_MEMBER_PROFILE_Units
@@ -28,6 +30,12 @@ CREATE TABLE CW2.MEMBER_PROFILE (
         CHECK (ActivityTimePreference IN ('Speed', 'Pace'))
 );
 GO
+
+CREATE UNIQUE INDEX UX_MEMBER_PROFILE_Email
+ON CW2.MEMBER_PROFILE (Email)
+WHERE Email IS NOT NULL;
+GO
+
 
 CREATE TABLE CW2.ACTIVITY_TYPE (
     ActivityID INT IDENTITY(1,1) PRIMARY KEY,
@@ -52,8 +60,6 @@ CREATE TABLE CW2.MEMBER_PREFERENCE (
 );
 GO
 
-
-
 INSERT INTO CW2.ACTIVITY_TYPE (ActivityName)
 VALUES
     ('Hiking'),
@@ -62,7 +68,6 @@ VALUES
     ('Walking'),
     ('Mountain Biking');
 GO
-
 
 INSERT INTO CW2.MEMBER_PROFILE (
     Username,
@@ -73,6 +78,7 @@ INSERT INTO CW2.MEMBER_PROFILE (
     Height,
     Weight,
     Birthday,
+    Email,
     Units,
     ActivityTimePreference
 )
@@ -85,12 +91,11 @@ VALUES (
     175.00,
     70.00,
     '2000-05-15',
+    NULL,
     'Metric',
     'Pace'
 );
 GO
-
-
 
 INSERT INTO CW2.MEMBER_PREFERENCE (MemberID, ActivityID)
 SELECT
@@ -101,7 +106,6 @@ CROSS JOIN CW2.ACTIVITY_TYPE A
 WHERE M.Username = 'demo_user'
 AND A.ActivityName IN ('Hiking', 'Cycling');
 GO
-
 
 SELECT *
 FROM CW2.MEMBER_PROFILE;
